@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Светлана Трифонова - Визитка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+        body {
+            background: linear-gradient(135deg, #f8f9fb 0%, #e9eff5 100%);
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            color: #1a1a2e;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 30px;
+            overflow: hidden;
+            max-width: 1000px;
+            width: 100%;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.08), 0 10px 30px rgba(70, 130, 180, 0.1);
+            animation: cardAppear 0.8s ease-out;
+            display: flex;
+            flex-wrap: wrap;
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #FF8C00 0%, #4682B4 50%, #20B2AA 100%);
+        }
+
+        @keyframes cardAppear {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .photo-section {
+            flex: 1;
+            min-width: 320px;
+            background: linear-gradient(135deg, #f5f8fc 0%, #f0f5fa 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .photo-section::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(70, 130, 180, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            bottom: -150px;
+            right: -150px;
+            z-index: 1;
+        }
+
+        .photo-section::after {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 140, 0, 0.05) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            left: -100px;
+            z-index: 1;
+        }
+
+        .profile-photo {
+            width: 340px;
+            height: 450px;
+            border-radius: 25px;
+            object-fit: contain;
+            object-position: center;
+            box-shadow: 0 40px 80px rgba(70, 130, 180, 0.15);
+            position: relative;
+            z-index: 2;
+            transition: transform 0.4s cubic-bezier(0.23, 1, 0.320, 1);
+            border: none;
+            background: transparent;
+        }
+
+        .profile-photo:hover {
+            transform: scale(1.03) translateY(-5px);
+        }
+
+        .content-section {
+            flex: 1;
+            min-width: 320px;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .content-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 60%;
+            background: linear-gradient(180deg, #FF8C00 0%, transparent 100%);
+        }
+
+        .header {
+            margin-bottom: 10px;
+        }
+
+        .name {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .job-title {
+            font-size: 14px;
+            color: #FF8C00;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .specialization {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+
+        .company {
+            color: #4682B4;
+            font-weight: 700;
+        }
+
+        .school {
+            color: #4682B4;
+            font-weight: 700;
+        }
+
+        .divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #E5E5E5 50%, transparent);
+            margin: 28px 0;
+        }
+
+        .contact-info {
+            margin-bottom: 28px;
+        }
+
+        .school-info {
+            margin-bottom: 28px;
+            padding: 18px;
+            background: linear-gradient(135deg, rgba(70, 130, 180, 0.08) 0%, rgba(32, 178, 170, 0.08) 100%);
+            border-radius: 12px;
+            border-left: 4px solid #4682B4;
+        }
+
+        .school-name {
+            font-size: 16px;
+            color: #4682B4;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .school-description {
+            font-size: 13px;
+            color: #888;
+            font-weight: 400;
+        }
+
+        .contact-label {
+            font-size: 10px;
+            color: #999;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .telegram {
+            font-size: 18px;
+            color: #4682B4;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            display: inline-block;
+            position: relative;
+        }
+
+        .telegram::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #FF8C00, #4682B4);
+            transition: width 0.3s ease;
+        }
+
+        .telegram:hover::after {
+            width: 100%;
+        }
+
+        .telegram:hover {
+            color: #FF8C00;
+        }
+
+        .socials {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .social-icon {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #FF8C00 0%, #FFB84D 100%);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(255, 140, 0, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-icon::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.4s, height 0.4s;
+        }
+
+        .social-icon:nth-child(2) {
+            background: linear-gradient(135deg, #4A5C9E 0%, #6B7DB8 100%);
+            box-shadow: 0 8px 20px rgba(70, 92, 158, 0.25);
+        }
+
+        .social-icon:nth-child(3) {
+            background: linear-gradient(135deg, #20B2AA 0%, #48D1CC 100%);
+            box-shadow: 0 8px 20px rgba(32, 178, 170, 0.25);
+        }
+
+        .social-icon:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 15px 35px rgba(255, 140, 0, 0.35);
+        }
+
+        .social-icon:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .social-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 16px 35px;
+            background: linear-gradient(135deg, #FF8C00 0%, #FFB84D 100%);
+            border: 2px solid transparent;
+            border-radius: 14px;
+            color: #fff;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.23, 1, 0.320, 1);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(255, 140, 0, 0.3);
+            margin-top: 15px;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 18px 45px rgba(255, 140, 0, 0.4);
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .button-text {
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: #bbb;
+            letter-spacing: 1px;
+        }
+
+        /* Адаптивность для планшетов */
+        @media (max-width: 768px) {
+            .card {
+                flex-direction: column;
+                max-width: 550px;
+            }
+
+            .card::before {
+                height: 3px;
+            }
+
+            .photo-section {
+                min-width: 100%;
+                padding: 40px 0 0;
+            }
+
+            .profile-photo {
+                width: 300px;
+                height: 400px;
+            }
+
+            .content-section {
+                padding: 40px 30px;
+            }
+
+            .content-section::before {
+                height: 3px;
+                width: 100%;
+                top: 0;
+                left: 0;
+                transform: none;
+            }
+
+            .name {
+                font-size: 40px;
+                margin-bottom: 6px;
+            }
+
+            .specialization {
+                font-size: 14px;
+                margin-bottom: 22px;
+            }
+
+            .school-info {
+                margin-bottom: 22px;
+                padding: 15px;
+            }
+        }
+
+        /* Адаптивность для мобильных */
+        @media (max-width: 480px) {
+            .card {
+                border-radius: 20px;
+            }
+
+            .photo-section {
+                padding: 0;
+            }
+
+            .profile-photo {
+                width: 240px;
+                height: 320px;
+            }
+
+            .content-section {
+                padding: 30px 22px;
+            }
+
+            .name {
+                font-size: 32px;
+                margin-bottom: 5px;
+            }
+
+            .job-title {
+                font-size: 12px;
+                margin-bottom: 12px;
+            }
+
+            .specialization {
+                font-size: 13px;
+                margin-bottom: 18px;
+            }
+
+            .school-info {
+                margin-bottom: 18px;
+                padding: 12px;
+            }
+
+            .school-name {
+                font-size: 15px;
+            }
+
+            .divider {
+                margin: 20px 0;
+            }
+
+            .socials {
+                gap: 10px;
+                margin-bottom: 22px;
+            }
+
+            .social-icon {
+                width: 44px;
+                height: 44px;
+            }
+
+            .social-icon svg {
+                width: 20px;
+                height: 20px;
+            }
+
+            .cta-button {
+                padding: 14px 25px;
+                font-size: 13px;
+                margin-top: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="content-section">
+            <div class="header">
+                <div class="job-title">Туристический бизнес</div>
+                <h1 class="name">Светлана Трифонова</h1>
+                <div class="specialization">
+                    Руководитель агентства <span class="company">Pegas Touristik</span><br>
+                    Основатель онлайн-школы <span class="school">"Турагент с нуля"</span>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="contact-info">
+                <div class="contact-label">Telegram</div>
+                <a href="https://t.me/sv_trifonova" class="telegram">@sv_trifonova</a>
+            </div>
+
+            <div class="school-info">
+                <div class="contact-label">Онлайн-школа</div>
+                <div class="school-name">"Турагент с нуля"</div>
+                <div class="school-description">Обучение новичков в туризме</div>
+            </div>
+
+            <div class="socials">
+                <a href="https://t.me/sv_trifonova" class="social-icon" title="Telegram">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-2.993-2.212-1.446 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.328-.373-.115l-6.869 4.332-2.97-.924c-.644-.213-.658-.644.135-.954l11.593-4.47c.537-.194 1.006.128.832.941z"/>
+                    </svg>
+                </a>
+                <a href="https://vk.com/id181196889" class="social-icon" title="VK">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20.9 8.3c.2-.6 0-1-.6-1h-2c-.6 0-.8.3-.9.6 0 0-1.1 2.7-2.7 4.4-.5.5-.8.6-1.1.6-.1 0-.3 0-.3-.5V8.3c0-.6-.2-.9-.7-.9h-3.2c-.4 0-.6.3-.6.6 0 .6.8.7.9 2.3v3.5c0 .8-.1.9-.4.9-.8 0-2.7-2.7-3.8-5.8-.2-.7-.5-.9-1.1-.9H3.3c-.7 0-.8.3-.8.6 0 .6.8 3.5 3.7 7.4 2.2 2.8 5.3 4.3 8.1 4.3 1.7 0 1.9-.4 1.9-1.1v-2.6c0-.7.1-.8.8-.8.5 0 1.3.5 2.6 1.7 1.5 1.5 1.7 2.1 2.5 2.1h2c.7 0 1-.3.8-1-.2-.6-1-2.3-2.4-3.9-.5-.7-1.2-1.4-1.4-1.8-.3-.5-.3-.7 0-1.2 0 0 2.7-3.9 3-5.1z"/>
+                    </svg>
+                </a>
+                <a href="mailto:sv.trifonova@yandex.ru" class="social-icon" title="Email">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                    </svg>
+                </a>
+            </div>
+
+            <button class="cta-button" onclick="contactMe()">
+                <span class="button-text">Написать мне</span>
+            </button>
+
+            <div class="footer">
+                © 2026 Светлана Трифонова
+            </div>
+        </div>
+
+        <div class="photo-section">
+            <img src="svetlana.jpg" alt="Светлана Трифонова" class="profile-photo">
+        </div>
+    </div>
+
+    <script>
+        function contactMe() {
+            window.open('https://t.me/sv_trifonova', '_blank');
+        }
+
+        // Добавляем пульсирующий эффект при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const card = document.querySelector('.card');
+            card.style.animation = 'cardAppear 0.8s ease-out';
+        });
+    </script>
+</body>
+</html>
